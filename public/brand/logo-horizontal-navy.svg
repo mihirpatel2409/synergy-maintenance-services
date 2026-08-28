@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 76" width="232" height="76" role="img" aria-label="Synergy Maintenance Services">
+  <g transform="translate(-9 5)">
+  <path d="M48 21A16 11 0 1 0 32 32A16 11 0 1 1 16 43" stroke="#081C34" stroke-width="9" fill="none"/>
+  <path d="M54 4C54.78 8.16 56.34 9.72 60.5 10.5C56.34 11.28 54.78 12.84 54 17C53.22 12.84 51.66 11.28 47.5 10.5C51.66 9.72 53.22 8.16 54 4Z" fill="#081C34"/></g>
+  <g transform="translate(64 40)"><text x="0" y="0" text-anchor="start" font-family="Satoshi, 'General Sans', 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="26" letter-spacing="1.43" fill="#081C34">SYNERGY</text>
+  <text x="0" y="17.16" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-weight="500" font-size="6.11" letter-spacing="1.46" fill="#3A5578">MAINTENANCE SERVICES</text></g>
+</svg>
