@@ -4,7 +4,7 @@ import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { footerNav } from "@/lib/content/navigation";
-import { locations, siteConfig, socialLinks } from "@/lib/site";
+import { headOfficeAddress, locations, siteConfig, socialLinks } from "@/lib/site";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -52,9 +52,9 @@ export function Footer() {
           <div>
             <Logo tone="white" />
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/52">
-              Premium commercial cleaning, transport infrastructure maintenance,
-              industrial services, healthcare cleaning and integrated facility
-              management across Australia.
+              Commercial and industrial cleaning, transport infrastructure
+              maintenance, healthcare cleaning and integrated facility
+              management across Australia and New Zealand.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 text-sm">
@@ -72,21 +72,17 @@ export function Footer() {
                 <Mail className="h-4 w-4 text-brand-emerald" strokeWidth={2.2} />
                 {siteConfig.contact.email}
               </a>
-              <span className="flex items-start gap-3 text-white/52">
+              <address className="flex items-start gap-3 text-white/52 not-italic">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-emerald" strokeWidth={2.2} />
                 <span>
-                  {locations
-                    .filter((l) => l.isHeadOffice)
-                    .map((l) => (
-                      <span key={l.city}>
-                        <span className="block text-white/72">
-                          Head Office — {l.city}
-                        </span>
-                        {l.addressLines.join(", ")}
-                      </span>
-                    ))}
+                  <span className="block text-white/72">Head Office</span>
+                  {headOfficeAddress.lines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
                 </span>
-              </span>
+              </address>
             </div>
           </div>
 
@@ -127,7 +123,9 @@ export function Footer() {
                 <span className="ml-1.5 text-xs text-white/30">
                   {location.isHeadOffice
                     ? `${location.state} · Head Office`
-                    : location.state}
+                    : location.isStatewide
+                      ? "Statewide"
+                      : location.state}
                 </span>
               </span>
             ))}

@@ -2,11 +2,13 @@ import type { LucideIcon } from "lucide-react";
 import {
   Award,
   BadgeCheck,
-  Bot,
+  Brush,
   Building2,
   Clock,
   Cpu,
+  Droplets,
   FileSearch,
+  Flame,
   GraduationCap,
   Leaf,
   MapPinned,
@@ -74,7 +76,7 @@ export const aboutPhotos = {
   },
   workspace: {
     src: "/about/workspace.jpg",
-    alt: "Uniformed cleaner mopping a polished high-rise lobby to presentation standard",
+    alt: "Uniformed cleaner mopping a polished commercial lobby to presentation standard",
   },
   team: {
     src: "/hero/healthcare-cleaning-poster.jpg",
@@ -84,9 +86,9 @@ export const aboutPhotos = {
     src: "/services/healthcare-cleaning.jpg",
     alt: "Pristine healthcare reception held to clinical cleaning and hygiene standards",
   },
-  city: {
-    src: "/about/glass-facade.jpg",
-    alt: "Male high-rise window cleaner on rope access working a commercial glass facade",
+  hero: {
+    src: "/hero/man-vacuuming.jpg",
+    alt: "Young cleaner vacuuming a commercial floor with a canister vacuum",
   },
   mop: {
     src: "/about/janitor-cart.jpg",
@@ -109,10 +111,6 @@ export const aboutPhotos = {
     alt: "Modern facility interior — Auckland hub programmes under the same standard",
   },
   /** Editorial collage / dual-frame plates */
-  highrise: {
-    src: "/about/highrise-platform.jpg",
-    alt: "Window cleaners on a suspended cradle servicing a commercial skyscraper facade",
-  },
   squeegee: {
     src: "/about/office-mop-alt.jpg",
     alt: "Gloved hand squeegeeing soapy glass in a bright commercial facility washroom",
@@ -120,10 +118,6 @@ export const aboutPhotos = {
   desk: {
     src: "/hero/commercial-cleaning-poster.jpg",
     alt: "Close-up of commercial desk sanitisation with spray bottle and microfibre cloth",
-  },
-  rope: {
-    src: "/hero/windows-cleaning-poster.jpg",
-    alt: "Rope-access window cleaners on the exterior of a modern glass commercial tower",
   },
   warehouse: {
     src: "/services/warehouses.jpg",
@@ -249,12 +243,6 @@ export const differentiators = [
     body: "Every operative inducted, police-checked and signed off on the specific site before first shift.",
   },
   {
-    icon: ScrollText,
-    metric: "ISO-Ready",
-    title: "National Standards",
-    body: "Documented systems aligned to ISO 9001, 14001 and 45001 frameworks, ready for client audit.",
-  },
-  {
     icon: FileSearch,
     metric: "Monthly",
     title: "Quality Assurance",
@@ -267,6 +255,57 @@ export const differentiators = [
     body: "Digital attendance, QR-verified task completion and a client portal showing real-time status.",
   },
 ] as const;
+
+/* -------------------------------------------------------------------------
+ * Plant and equipment
+ *
+ * Descriptions are deliberately capability-level. Do not add model specs
+ * (tank volumes, cleaning widths, run times) unless they are sourced from
+ * the manufacturer's current documentation.
+ * ---------------------------------------------------------------------- */
+
+export const equipment = {
+  headline: {
+    name: "Nilfisk CS7000 Hybrid",
+    category: "Combination sweeper-scrubber",
+    /**
+     * Illustrative of ride-on scrubbing work, not a photo of the CS7000
+     * itself — swap in a manufacturer or on-site shot when one is available.
+     */
+    photo: {
+      src: "/industries/industrial-alt.jpg",
+      alt: "Operator running a ride-on floor scrubber across a large indoor floor",
+      caption: "Ride-on scrubbing",
+      captionDetail: "Large-floor programmes",
+    },
+    body: "The CS7000 Hybrid is a ride-on combination machine: it sweeps and scrubs in a single pass rather than requiring two separate runs over the same floor. Its hybrid drive system is the reason we can put it into indoor industrial and warehouse environments as well as larger open hardstand.",
+    relevance:
+      "On large industrial floors the time cost is the number of passes, not the machine. Sweeping and scrubbing together halves the travel over the same area, which is what makes a full production floor or distribution centre achievable inside a single shift window.",
+    points: [
+      "Sweeps and scrubs in one pass",
+      "Ride-on format for large floor areas",
+      "Suited to warehouses, production floors and concourses",
+      "Operated by trained, site-inducted crews",
+    ],
+  },
+  support: [
+    {
+      icon: Brush,
+      title: "Walk-behind scrubbers",
+      body: "Smaller footprints, aisles and back-of-house areas where a ride-on cannot track.",
+    },
+    {
+      icon: Flame,
+      title: "Hot-water pressure units",
+      body: "Heated high-pressure cleaning for hardstand, bin bays, wash bays and plant surrounds.",
+    },
+    {
+      icon: Droplets,
+      title: "Water capture",
+      body: "Reclamation and trade-waste-compliant disposal on external pressure washing.",
+    },
+  ],
+} as const;
 
 /* -------------------------------------------------------------------------
  * Certifications
@@ -292,11 +331,6 @@ export const certifications = [
     name: "Public Liability",
     icon: ScrollText,
     body: "$20M public liability plus workers compensation, with certificates of currency on request.",
-  },
-  {
-    name: "ISO Ready",
-    icon: Bot,
-    body: "Quality, environmental and safety systems documented against ISO 9001, 14001 and 45001.",
   },
   {
     name: "Eco Products",
@@ -387,7 +421,7 @@ export const faqs = [
   {
     question: "What areas of Australia do you service?",
     answer:
-      "We operate in every mainland capital — Melbourne, Sydney, Brisbane, Adelaide, Perth and Canberra — along with the surrounding metropolitan and major regional corridors. National portfolios are run from a single account management team so you are not repeating yourself in each state.",
+      "We operate in every mainland capital — Melbourne, Sydney, Brisbane, Adelaide, Perth and Canberra — plus Tasmania, along with the surrounding metropolitan and major regional corridors. National portfolios are run from a single account management team so you are not repeating yourself in each state.",
   },
   {
     question: "How quickly can you mobilise a new site?",
@@ -402,7 +436,7 @@ export const faqs = [
   {
     question: "What insurance and certification do you hold?",
     answer:
-      "$20M public liability, full workers compensation cover, and CM3 contractor pre-qualification. Our quality, environmental and safety systems are documented against the ISO 9001, 14001 and 45001 frameworks. Certificates of currency are available on request.",
+      "$20M public liability, full workers compensation cover, and CM3 contractor pre-qualification. Every operative holds a current national police check, and height-safety tickets are held where the scope calls for them. Certificates of currency are available on request.",
   },
   {
     question: "How do you measure and report on quality?",

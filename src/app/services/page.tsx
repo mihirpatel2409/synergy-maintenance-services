@@ -11,7 +11,7 @@ import { services } from "@/lib/content/services";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Twenty commercial cleaning, facility management and specialist maintenance services delivered under one national contract.",
+    "Commercial cleaning, industrial cleaning, facility management and specialist maintenance services delivered under one national contract.",
 };
 
 export default function ServicesPage() {
@@ -20,7 +20,7 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="Services"
         title="Every soft service your portfolio needs, under one contract"
-        description="Commercial cleaning through to rope-access façade work and 24/7 emergency response — scoped from a physical walkthrough, never from a template."
+        description="Commercial cleaning through to hot pressure washing, industrial sweeping and scrubbing and 24/7 emergency response — scoped from a physical walkthrough, never from a template."
         crumbs={[{ label: "Services" }]}
         image="/hero/page-services.jpg"
         imageAlt="Commercial floor cleaning and disinfection in progress"

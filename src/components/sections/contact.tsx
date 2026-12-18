@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { services } from "@/lib/content/services";
-import { locations, siteConfig } from "@/lib/site";
+import { headOfficeAddress, locations, siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const schema = z.object({
@@ -246,15 +246,16 @@ export function Contact() {
 
                 <div className="glass absolute right-5 bottom-5 left-5 rounded-card p-5">
                   <span className="text-eyebrow uppercase text-brand-emerald">
-                    {selected.isHeadOffice
-                      ? "Main Head Office"
-                      : "Regional Office"}
+                    {selected.isHeadOffice ? "Head Office" : "Service Coverage"}
                   </span>
                   <p className="mt-3 font-display text-xl font-bold text-white">
-                    {selected.city}, {selected.state}
+                    {selected.isStatewide
+                      ? selected.city
+                      : `${selected.city}, ${selected.state}`}
                   </p>
                   <p className="mt-1.5 text-sm text-white/55">
-                    {selected.addressLines.join(", ")}
+                    {selected.addressLines?.join(", ") ??
+                      "Crews covering metropolitan and major regional corridors."}
                   </p>
                 </div>
               </div>
@@ -325,12 +326,19 @@ export function Contact() {
             </Reveal>
 
             <Reveal delay={300}>
-              <p className="flex items-start gap-3 text-sm text-navy-500">
+              <address className="flex items-start gap-3 text-sm text-navy-500 not-italic">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-emerald" />
-                Main head office in Adelaide, with offices in every mainland
-                capital and crews covering metropolitan and major regional
-                corridors nationally.
-              </p>
+                <span>
+                  <span className="block font-semibold text-navy-900">
+                    Head office
+                  </span>
+                  {headOfficeAddress.lines.join(", ")}
+                  <span className="mt-1.5 block">
+                    Crews cover every mainland capital plus Tasmania, and the
+                    surrounding metropolitan and major regional corridors.
+                  </span>
+                </span>
+              </address>
             </Reveal>
           </div>
         </div>

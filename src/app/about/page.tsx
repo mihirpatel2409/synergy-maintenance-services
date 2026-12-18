@@ -1,25 +1,44 @@
 import type { Metadata } from "next";
 
-import { AboutHero } from "@/components/sections/about-hero";
-import { AboutHubs } from "@/components/sections/about-hubs";
-import { AboutStory } from "@/components/sections/about-story";
-import { AboutTimeline } from "@/components/sections/about-timeline";
+import { HomeCanvas } from "@/components/layout/home-canvas";
 import { Certifications } from "@/components/sections/certifications";
+import { Contact } from "@/components/sections/contact";
+import { Hero } from "@/components/sections/hero";
+import { TrustedBy } from "@/components/sections/trusted-by";
+import { WhyChooseUs } from "@/components/sections/why-choose-us";
+import { siteConfig } from "@/lib/site";
+
+const title = "About Synergy Maintenance Services";
+const description =
+  "Who Synergy Maintenance Services is, the cleaning disciplines we run in-house, and the standards our crews work to across Australia and New Zealand.";
 
 export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Synergy Maintenance Services — commercial cleaning and facility maintenance across Australia and New Zealand. Head office Adelaide, Auckland NZ hub. Fifteen years of documented, auditable delivery.",
+  title,
+  description,
+  alternates: { canonical: "/about" },
+  openGraph: {
+    type: "website",
+    locale: siteConfig.locale,
+    url: `${siteConfig.url}/about`,
+    siteName: siteConfig.name,
+    title,
+    description,
+  },
 };
 
+/**
+ * Carries the original collage hero. The full company profile lives on the
+ * homepage, so this page stays deliberately short rather than restating it.
+ */
 export default function AboutPage() {
   return (
-    <div className="about-page">
-      <AboutHero />
-      <AboutHubs />
-      <AboutStory />
-      <AboutTimeline />
+    <div className="home-page">
+      <HomeCanvas />
+      <Hero />
+      <TrustedBy />
+      <WhyChooseUs />
       <Certifications />
+      <Contact />
     </div>
   );
 }

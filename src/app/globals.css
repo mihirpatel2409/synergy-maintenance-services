@@ -977,11 +977,11 @@
 }
 
 /* ==========================================================================
-   ABOUT PAGE — deep navy + sapphire luxury editorial system
-   Scoped under .about-page so homepage tokens stay untouched.
+   COMPANY PROFILE — deep navy + sapphire luxury editorial system
+   Drives the homepage narrative sections (hero, hubs, story, timeline).
    ========================================================================== */
 
-.about-page {
+:root {
   --about-ink: #04101f;
   --about-ink-soft: #07182c;
   --about-navy: #081c34;
@@ -1551,15 +1551,9 @@
 }
 
 /* ==========================================================================
-   WHY SYNERGY — professional framed card
-   Outer box + copy inset + slider frame + metric rectangle.
-   Natural height (no 100vh lock) so the box can breathe.
-   ========================================================================== */
-
-/* ==========================================================================
-   HOMEPAGE — architectural white field
-   Light sections sit on this canvas. Dark editorial blocks (About,
-   Industries, Testimonials) stay as designed contrast.
+   COLLAGE PAGE — architectural white field
+   Light sections sit on this canvas. Named for the homepage it was built
+   for; the layout now opens /about.
    ========================================================================== */
 
 .home-page {
@@ -1580,14 +1574,6 @@
   position: absolute;
   inset: 0;
   background: #ffffff;
-}
-
-.home-canvas-vignette {
-  display: none;
-}
-
-.home-canvas-grain {
-  display: none;
 }
 
 .home-canvas-sheen {
@@ -1689,14 +1675,11 @@
 }
 
 .home-page .why-synergy-wash,
-.home-page .closing-pearl-grid,
-.home-page .home-hero-wash {
+.home-page .closing-pearl-grid {
   opacity: 0;
 }
 
-.home-page .home-hero,
-.home-page .home-hero-wash,
-.home-page .home-hero-wash > .bg-white {
+.home-page .home-hero {
   background-color: transparent;
 }
 
@@ -1705,6 +1688,12 @@
     background-attachment: scroll;
   }
 }
+
+/* ==========================================================================
+   WHY SYNERGY — professional framed card
+   Outer box + copy inset + slider frame + metric rectangle.
+   Natural height (no 100vh lock) so the box can breathe.
+   ========================================================================== */
 
 section.why-synergy {
   --ws-header: 4.5rem;
@@ -1854,6 +1843,11 @@ section.why-synergy {
     0 1px 0 rgb(255 255 255 / 0.08);
 }
 
+/* An odd item count must not leave a dead cell — the last one spans the gap. */
+.why-synergy-metric-cell:last-child:nth-child(odd) {
+  grid-column: span 2;
+}
+
 .why-synergy-metric {
   font-size: 1.15rem;
   font-weight: 700;
@@ -1876,6 +1870,14 @@ section.why-synergy {
     grid-template-columns: repeat(3, 1fr);
   }
 
+  .why-synergy-metric-cell:last-child:nth-child(odd) {
+    grid-column: span 1;
+  }
+
+  .why-synergy-metric-cell:last-child:nth-child(3n + 2) {
+    grid-column: span 2;
+  }
+
   .why-synergy-metric {
     font-size: 1.28rem;
   }
@@ -1887,7 +1889,12 @@ section.why-synergy {
 
 @media (min-width: 1024px) {
   .why-synergy-metrics {
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .why-synergy-metric-cell:last-child:nth-child(odd),
+  .why-synergy-metric-cell:last-child:nth-child(3n + 2) {
+    grid-column: span 1;
   }
 
   .why-synergy-metric-cell {

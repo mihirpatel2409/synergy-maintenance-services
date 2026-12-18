@@ -76,16 +76,17 @@ export function AboutStory() {
             <div className="space-y-10 lg:pt-4">
               <Reveal delay={60}>
                 <p className="text-lead text-navy-600">
-                  Synergy Maintenance Services is a commercial cleaning and
-                  facility maintenance partner operating across Australia and
-                  New Zealand. Head office sits in Adelaide; our Auckland hub
-                  extends the same operating standard into NZ.
+                  Synergy Maintenance Services is a commercial and industrial
+                  cleaning and facility maintenance partner operating across
+                  Australia and New Zealand. Head office sits at North Plympton
+                  in Adelaide; our Auckland hub extends the same operating
+                  standard into NZ.
                 </p>
               </Reveal>
               <Reveal delay={120}>
                 <p className="text-[0.9375rem] leading-relaxed text-navy-500 sm:text-base">
-                  Fifteen years on, we run programmes for hospitals, transport
-                  networks, government precincts and national office portfolios —
+                  We run programmes for hospitals, transport networks, retail
+                  centres, industrial sites and national office portfolios —
                   environments where consistency is contractual, not aspirational.
                   Directly employed crews. Documented systems. Evidence you can
                   produce on audit day.

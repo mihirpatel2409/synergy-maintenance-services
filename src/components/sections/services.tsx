@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { TiltCard } from "@/components/ui/tilt-card";
-import { services } from "@/lib/content/services";
+import { overviewServices as services } from "@/lib/content/services";
 import { cn } from "@/lib/utils";
 
 const AUTO_MS = 4800;
@@ -94,7 +94,7 @@ export function Services() {
           eyebrow="What We Do"
           title={
             <>
-              Twenty services,{" "}
+              {services.length} services,{" "}
               <span className="text-gradient-brand">one accountable partner</span>
             </>
           }

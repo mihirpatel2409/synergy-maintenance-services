@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import {
+  Brush,
   Building2,
   Camera,
   ClipboardCheck,
@@ -7,10 +8,9 @@ import {
   DoorOpen,
   Droplets,
   Factory,
+  Flame,
   GraduationCap,
   Landmark,
-  Layers,
-  LifeBuoy,
   Package,
   PanelsTopLeft,
   Blocks,
@@ -35,6 +35,11 @@ export type Service = {
   photoAlt?: string;
   /** Cards in the first tier render larger in the services grid. */
   featured?: boolean;
+  /**
+   * Keeps the service routable and listed in the full directory, but out of
+   * the "What We Do" overview on the homepage.
+   */
+  excludeFromOverview?: boolean;
   /** Points shown on hover / on the detail page. */
   highlights: string[];
 };
@@ -71,7 +76,7 @@ export const services: Service[] = [
     photo: "/services/facility-management.jpg",
     photoAlt:
       "Facility and account leads coordinating integrated soft-services delivery",
-    featured: true,
+    excludeFromOverview: true,
     highlights: [
       "Consolidated soft-services delivery",
       "Dedicated account management",
@@ -148,12 +153,31 @@ export const services: Service[] = [
       "Façades, hardstand, loading docks and car parks restored with controlled water reclamation.",
     icon: Droplets,
     art: "infrastructure",
-    photo: "/services/pressure-washing.jpg",
-    photoAlt: "Technician pressure washing an exterior hard surface",
+    photo: "/hero/pressure-cleaning-poster.jpg",
+    photoAlt: "Technician pressure washing a commercial exterior hard surface",
     highlights: [
-      "Hot and cold high-pressure systems",
+      "Cold-water high-pressure systems",
       "Water capture and trade-waste compliance",
       "Chewing gum and oil stain removal",
+    ],
+  },
+  {
+    title: "Hot Pressure Washing",
+    slug: "hot-pressure-washing",
+    summary:
+      "Heated high-pressure cleaning for hard surfaces carrying built-up grime, grease and traffic film.",
+    icon: Flame,
+    art: "industrial",
+    photo: "/industries/industrial.jpg",
+    photoAlt:
+      "Operator pressure washing a factory floor beside heavy industrial plant",
+    featured: true,
+    highlights: [
+      "Hot-water units for grease and ingrained grime",
+      "Concrete, pavers, hardstand and loading docks",
+      "Bin bays, wash bays and plant surrounds",
+      "Water capture and trade-waste compliance",
+      "Scheduled or one-off presentation cleans",
     ],
   },
   {
@@ -169,21 +193,6 @@ export const services: Service[] = [
       "Pure-water pole systems to 20 metres",
       "Internal glazing and partition detailing",
       "Scheduled frequency programmes",
-    ],
-  },
-  {
-    title: "High Rise Cleaning",
-    slug: "high-rise-cleaning",
-    summary:
-      "Rope access and swing stage façade cleaning delivered by height-certified technicians.",
-    icon: Layers,
-    art: "highrise",
-    photo: "/services/high-rise-cleaning.jpg",
-    photoAlt: "High-rise glass towers requiring façade and high-level cleaning",
-    highlights: [
-      "IRATA-aligned rope access methodology",
-      "Swing stage and BMU operation",
-      "Full height-safety documentation",
     ],
   },
   {
@@ -217,18 +226,23 @@ export const services: Service[] = [
     ],
   },
   {
-    title: "Floor Scrubbing",
-    slug: "floor-scrubbing",
+    title: "Industrial Sweeping and Scrubbing",
+    slug: "industrial-sweeping-and-scrubbing",
     summary:
-      "Ride-on and walk-behind scrubbing for warehouses, concourses and production areas.",
-    icon: LifeBuoy,
+      "Mechanical sweeping and scrubbing that keeps warehouse, production and concourse floors clean and presentable.",
+    icon: Brush,
     art: "industrial",
-    photo: "/services/floor-scrubbing.jpg",
-    photoAlt: "Hard floors scrubbed and disinfected with commercial equipment",
+    photo: "/industries/public-infrastructure.jpg",
+    photoAlt:
+      "Operator running a commercial floor scrubbing machine across a hard floor",
+    featured: true,
     highlights: [
-      "Ride-on scrubbers for large footprints",
+      "Industrial floor sweeping for dust, debris and swarf",
+      "Industrial floor scrubbing for ingrained soil and tyre marks",
+      "Warehouses, production floors, concourses and hardstand",
+      "Ride-on and walk-behind machines matched to the footprint",
       "Line-marking safe methodology",
-      "Scheduled or on-demand attendance",
+      "Scheduled programmes or on-demand attendance",
     ],
   },
   {
@@ -250,21 +264,6 @@ export const services: Service[] = [
     ],
   },
   {
-    title: "Government Buildings",
-    slug: "government-buildings",
-    summary:
-      "Security-cleared cleaning teams for departmental offices and public-facing facilities.",
-    icon: Landmark,
-    art: "government",
-    photo: "/services/government-buildings.jpg",
-    photoAlt: "Civic building exterior serviced by security-cleared cleaning teams",
-    highlights: [
-      "Police-checked and cleared personnel",
-      "Panel and tender contract experience",
-      "Strict access and key control",
-    ],
-  },
-  {
     title: "Schools",
     slug: "schools",
     summary:
@@ -283,13 +282,13 @@ export const services: Service[] = [
     title: "Childcare",
     slug: "childcare",
     summary:
-      "Sanitisation programmes designed around early-learning regulations and child safety.",
+      "Cleaning and hygiene programmes designed around early-learning regulations and child safety.",
     icon: ShieldPlus,
     art: "education",
     photo: "/services/childcare.jpg",
-    photoAlt: "Early-learning room maintained with child-safe sanitisation",
+    photoAlt: "Early-learning room maintained with child-safe cleaning products",
     highlights: [
-      "Toy and soft-surface sanitisation",
+      "Toy and soft-surface hygiene routines",
       "Non-toxic, fragrance-free products",
       "Regulator-ready documentation",
     ],
@@ -357,9 +356,14 @@ export const services: Service[] = [
   },
 ];
 
-/** The eight services promoted in the header mega-menu and sitemap. */
+/** The services promoted in the header mega-menu and sitemap. */
 export const featuredServiceSlugs = services
   .filter((service) => service.featured)
   .map((service) => service.slug);
+
+/** Services shown in the homepage "What We Do" overview. */
+export const overviewServices = services.filter(
+  (service) => !service.excludeFromOverview,
+);
 
 export const projectFilterIcon = Camera;

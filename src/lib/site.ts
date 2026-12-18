@@ -1,9 +1,9 @@
 /* ============================================================================
  * ⚠️  PLACEHOLDER BUSINESS DETAILS
  *
- * Every value in the PLACEHOLDER block below is invented. Replace them before
- * this site goes anywhere near production. They are deliberately prefixed or
- * flagged so you can grep the repo for "PLACEHOLDER" and find every one.
+ * Values in the PLACEHOLDER block below that are still invented are marked
+ * individually. Replace them before this site goes anywhere near production.
+ * Grep the repo for "PLACEHOLDER" to find every one.
  * ========================================================================= */
 
 export const PLACEHOLDER = {
@@ -14,7 +14,9 @@ export const PLACEHOLDER = {
   email: "admin@synergyms.com.au",
   quotesEmail: "admin@synergyms.com.au",
   careersEmail: "admin@synergyms.com.au",
+  /** PLACEHOLDER — still invented. */
   abn: "00 000 000 000",
+  /** PLACEHOLDER — still invented. */
   acn: "000 000 000",
   domain: "synergyms.com.au",
 } as const;
@@ -23,64 +25,86 @@ export const siteConfig = {
   name: "Synergy Maintenance Services",
   shortName: "Synergy",
   url: `https://www.${PLACEHOLDER.domain}`,
-  tagline: "Commercial Cleaning & Facility Maintenance Across Australia",
+  tagline: "Commercial & Industrial Cleaning",
   description:
-    "Synergy Maintenance Services delivers premium commercial cleaning, transport infrastructure maintenance, industrial services, healthcare cleaning and integrated facility management across Australia.",
+    "Synergy Maintenance Services provides professional commercial and industrial cleaning solutions across Australia. Explore our services, capabilities and cleaning solutions.",
   locale: "en_AU",
   contact: PLACEHOLDER,
+} as const;
+
+/** Registered business address — used in the footer, contact page and JSON-LD. */
+export const headOfficeAddress = {
+  street: "1 Raymond Avenue",
+  suburb: "North Plympton",
+  state: "SA",
+  postcode: "5037",
+  country: "Australia",
+  countryCode: "AU",
+  lines: ["1 Raymond Avenue", "North Plympton SA 5037", "Australia"],
 } as const;
 
 export type OfficeLocation = {
   city: string;
   state: string;
-  addressLines: string[];
-  /** PLACEHOLDER coordinates — roughly the CBD of each city. */
+  /** Street address — head office only. Coverage locations have none. */
+  addressLines?: string[];
+  /** Approximate coordinates used to place the pin on the coverage map. */
   coordinates: { lat: number; lng: number };
   isHeadOffice?: boolean;
+  /** Entry names a whole state rather than a city, so skip the state suffix. */
+  isStatewide?: boolean;
 };
 
+/**
+ * Head office first, then the service-coverage network. Tasmania closes the
+ * list — keep it last so the footer coverage strip and map read in order.
+ */
 export const locations: OfficeLocation[] = [
   {
     city: "Adelaide",
     state: "SA",
-    addressLines: ["Level 0, 000 Placeholder Street", "Adelaide SA 5000"],
-    coordinates: { lat: -34.9285, lng: 138.6007 },
+    addressLines: [...headOfficeAddress.lines],
+    coordinates: { lat: -34.9566, lng: 138.552 },
     isHeadOffice: true,
   },
   {
     city: "Melbourne",
     state: "VIC",
-    addressLines: ["Level 0, 000 Placeholder Street", "Melbourne VIC 3000"],
     coordinates: { lat: -37.8136, lng: 144.9631 },
   },
   {
     city: "Sydney",
     state: "NSW",
-    addressLines: ["Level 0, 000 Placeholder Street", "Sydney NSW 2000"],
     coordinates: { lat: -33.8688, lng: 151.2093 },
   },
   {
     city: "Brisbane",
     state: "QLD",
-    addressLines: ["Level 0, 000 Placeholder Street", "Brisbane QLD 4000"],
     coordinates: { lat: -27.4698, lng: 153.0251 },
   },
   {
     city: "Perth",
     state: "WA",
-    addressLines: ["Level 0, 000 Placeholder Street", "Perth WA 6000"],
     coordinates: { lat: -31.9523, lng: 115.8613 },
   },
   {
     city: "Canberra",
     state: "ACT",
-    addressLines: ["Level 0, 000 Placeholder Street", "Canberra ACT 2600"],
     coordinates: { lat: -35.2809, lng: 149.13 },
+  },
+  {
+    city: "Tasmania",
+    state: "TAS",
+    coordinates: { lat: -42.8821, lng: 147.3272 },
+    isStatewide: true,
   },
 ];
 
+/**
+ * LinkedIn resolves to the verified Synergy Maintenance Services company page
+ * (organisation 105063477, Adelaide SA).
+ */
 export const socialLinks = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/synergy-maintenance-service/" },
   { label: "WhatsApp", href: "https://wa.me/61489055055" },
 ] as const;
- 

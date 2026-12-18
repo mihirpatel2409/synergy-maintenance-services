@@ -7,7 +7,7 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
-import { siteConfig } from "@/lib/site";
+import { headOfficeAddress, siteConfig, socialLinks } from "@/lib/site";
 
 import "./globals.css";
 
@@ -42,12 +42,16 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
+  alternates: { canonical: "/" },
   keywords: [
     "commercial cleaning",
+    "industrial cleaning",
     "facility management",
     "healthcare cleaning",
     "transport cleaning",
-    "industrial cleaning",
+    "hot pressure washing",
+    "industrial sweeping and scrubbing",
+    "Adelaide",
     "Australia",
   ],
   icons: {
@@ -110,12 +114,20 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Organization",
               name: siteConfig.name,
+              description: siteConfig.description,
               url: siteConfig.url,
               email: siteConfig.contact.email,
               telephone: "+61489055055",
-              sameAs: [
-                "https://www.linkedin.com/company/synergy-maintenance-service/",
-              ],
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: headOfficeAddress.street,
+                addressLocality: headOfficeAddress.suburb,
+                addressRegion: headOfficeAddress.state,
+                postalCode: headOfficeAddress.postcode,
+                addressCountry: headOfficeAddress.countryCode,
+              },
+              areaServed: ["AU", "NZ"],
+              sameAs: socialLinks.map((social) => social.href),
             }),
           }}
         />

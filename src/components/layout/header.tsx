@@ -38,11 +38,9 @@ export function Header() {
     };
   }, [mobileOpen]);
 
-  const onHome = pathname === "/";
-  // Home hero is a white canvas, so the bar stays brand-coloured from the
-  // first paint. Inner routes still use a dark page-hero, so the bar goes
-  // glass-on-dark until the user scrolls.
-  const transparent = !onHome && !scrolled;
+  // Routes open on a dark hero and the bar stays glass-on-dark until the user
+  // scrolls. /about is the exception: its collage hero is on white.
+  const transparent = !scrolled && pathname !== "/about";
 
   return (
     <>

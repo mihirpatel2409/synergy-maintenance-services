@@ -8,6 +8,26 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/services/floor-scrubbing",
+        destination: "/services/industrial-sweeping-and-scrubbing",
+        permanent: true,
+      },
+      {
+        source: "/services/high-rise-cleaning",
+        destination: "/services/window-cleaning",
+        permanent: true,
+      },
+      {
+        source: "/industries/government",
+        destination: "/industries",
+        permanent: true,
+      },
+      {
+        source: "/services/government-buildings",
+        destination: "/services",
+        permanent: true,
+      },
+      {
         source: "/services/bus-depots",
         destination: "/services/rail-and-transport",
         permanent: true,

@@ -11,7 +11,7 @@ import { industries } from "@/lib/content/industries";
 export const metadata: Metadata = {
   title: "Industries",
   description:
-    "Healthcare, government, transport, industrial, retail, education and public infrastructure cleaning and facility maintenance across Australia.",
+    "Healthcare, transport, industrial, retail, education, manufacturing and public infrastructure cleaning and facility maintenance across Australia.",
 };
 
 export default function IndustriesPage() {
@@ -27,7 +27,7 @@ export default function IndustriesPage() {
               Sector directory
             </p>
             <h2 className="mt-2.5 max-w-xl font-editorial text-[clamp(1.6rem,1.05rem+1.5vw,2.35rem)] leading-[1.15] text-navy-900">
-              Explore all ten environments
+              Explore every environment we service
             </h2>
           </Reveal>
 

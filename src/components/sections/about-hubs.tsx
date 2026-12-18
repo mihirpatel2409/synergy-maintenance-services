@@ -55,6 +55,7 @@ export function AboutHubs() {
                 <button
                   key={item.short}
                   type="button"
+                  suppressHydrationWarning
                   onClick={() => setActive(index)}
                   className={cn(
                     "relative min-w-[5.5rem] overflow-hidden rounded-xl px-5 py-3 text-left transition-colors duration-300",
@@ -119,7 +120,7 @@ export function AboutHubs() {
 
         <Reveal delay={200} className="mt-10 flex flex-wrap gap-4 sm:mt-12">
           <Button href="/contact" variant="primary" withArrow>
-            Contact Adelaide HQ
+            Contact head office
           </Button>
           <Button href="/services" variant="ghost" withArrow>
             Explore services

@@ -6,6 +6,10 @@ export type NavItem = {
   children?: NavChild[];
 };
 
+/**
+ * Home carries the company profile; About carries the original collage
+ * hero and the standards we work to.
+ */
 export const primaryNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
@@ -24,6 +28,16 @@ export const primaryNav: NavItem[] = [
         blurb: "Integrated soft services under one contract.",
       },
       {
+        label: "Hot Pressure Washing",
+        href: "/services/hot-pressure-washing",
+        blurb: "Heated high-pressure cleaning for built-up grime.",
+      },
+      {
+        label: "Industrial Sweeping and Scrubbing",
+        href: "/services/industrial-sweeping-and-scrubbing",
+        blurb: "Mechanical sweeping and scrubbing for industrial floors.",
+      },
+      {
         label: "Pressure Washing",
         href: "/services/pressure-washing",
         blurb: "Façades, hardstand, car parks and loading docks.",
@@ -31,7 +45,7 @@ export const primaryNav: NavItem[] = [
       {
         label: "Window Cleaning",
         href: "/services/window-cleaning",
-        blurb: "Reach-and-wash through to rope access high rise.",
+        blurb: "Internal and external glazing, reach-and-wash systems.",
       },
       {
         label: "Carpet Cleaning",
@@ -60,11 +74,10 @@ export const primaryNav: NavItem[] = [
     href: "/industries",
     children: [
       { label: "Healthcare", href: "/industries/healthcare" },
-      { label: "Government", href: "/industries/government" },
-      { label: "Retail", href: "/industries/retail" },
-      { label: "Education", href: "/industries/education" },
       { label: "Transport", href: "/industries/transport" },
       { label: "Industrial", href: "/industries/industrial" },
+      { label: "Retail", href: "/industries/retail" },
+      { label: "Education", href: "/industries/education" },
     ],
   },
   { label: "Careers", href: "/careers" },
@@ -79,8 +92,11 @@ export const footerNav = [
       { label: "Facility Management", href: "/services/facility-management" },
       { label: "Healthcare Cleaning", href: "/services/healthcare-cleaning" },
       { label: "Depot, Rail & Transport", href: "/services/rail-and-transport" },
-      { label: "Pressure Washing", href: "/services/pressure-washing" },
-      { label: "Window Cleaning", href: "/services/window-cleaning" },
+      { label: "Hot Pressure Washing", href: "/services/hot-pressure-washing" },
+      {
+        label: "Industrial Sweeping and Scrubbing",
+        href: "/services/industrial-sweeping-and-scrubbing",
+      },
       { label: "All Services", href: "/services" },
     ],
   },
@@ -88,11 +104,11 @@ export const footerNav = [
     heading: "Industries",
     links: [
       { label: "Healthcare", href: "/industries/healthcare" },
-      { label: "Government", href: "/industries/government" },
       { label: "Transport", href: "/industries/transport" },
+      { label: "Industrial", href: "/industries/industrial" },
       { label: "Retail", href: "/industries/retail" },
       { label: "Education", href: "/industries/education" },
-      { label: "Industrial", href: "/industries/industrial" },
+      { label: "Commercial Offices", href: "/industries/commercial-offices" },
     ],
   },
   {
@@ -103,6 +119,7 @@ export const footerNav = [
       { label: "Sustainability", href: "/sustainability" },
       { label: "Careers", href: "/careers" },
       { label: "Contact", href: "/contact" },
+      { label: "Request a Quote", href: "/request-a-quote" },
     ],
   },
 ] as const;
