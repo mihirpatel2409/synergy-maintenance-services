@@ -10,6 +10,7 @@ node_modules/
 
 # Build / cache
 .next/
+.next-pages/
 out/
 dist/
 build/

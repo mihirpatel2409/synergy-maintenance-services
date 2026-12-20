@@ -4,6 +4,8 @@ import { industries } from "@/lib/content/industries";
 import { services } from "@/lib/content/services";
 import { siteConfig } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 const STATIC_ROUTES = [
   { path: "/", priority: 1, changeFrequency: "weekly" as const },
   { path: "/about", priority: 0.8, changeFrequency: "monthly" as const },

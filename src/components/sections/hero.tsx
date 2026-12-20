@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
-import { cn } from "@/lib/utils";
+import { cn, withBasePath } from "@/lib/utils";
 
 type Tile = {
   /** Grid slot a–i defined in globals.css. */
@@ -101,12 +101,12 @@ function CollageTile({ tile, index }: { tile: Tile; index: number }) {
           loop
           playsInline
           preload="metadata"
-          poster={tile.image}
+          poster={withBasePath(tile.image)}
           aria-label={tile.alt}
           style={{ objectPosition: tile.objectPosition }}
           className="absolute inset-0 h-full w-full object-cover"
         >
-          <source src={tile.video} type="video/mp4" />
+          <source src={withBasePath(tile.video)} type="video/mp4" />
         </video>
       ) : (
         <Image

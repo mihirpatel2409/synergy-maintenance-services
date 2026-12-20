@@ -5,6 +5,13 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+/** Prefix a public file path when the site is hosted under a GitHub Pages folder. */
+export function withBasePath(path: string) {
+  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  if (!path.startsWith("/")) return path;
+  return `${base}${path}`;
+}
+
 export function slugify(value: string) {
   return value
     .toLowerCase()
