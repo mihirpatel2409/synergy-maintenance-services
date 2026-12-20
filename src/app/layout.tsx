@@ -56,10 +56,10 @@ export const metadata: Metadata = {
   ],
   icons: {
     icon: [
-      { url: "/brand/logo-mark.png", type: "image/png" },
-      { url: "/brand/favicon.svg", type: "image/svg+xml" },
+      { url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/brand/logo-mark.png`, type: "image/png" },
+      { url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/brand/favicon.svg`, type: "image/svg+xml" },
     ],
-    apple: [{ url: "/brand/app-icon.png", type: "image/png" }],
+    apple: [{ url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/brand/app-icon.png`, type: "image/png" }],
   },
   openGraph: {
     type: "website",
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: `${siteConfig.name} — ${siteConfig.tagline}`,
     description: siteConfig.description,
-    images: [{ url: "/brand/logo-lockup.png", width: 384, height: 409, alt: siteConfig.name }],
+    images: [{ url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/brand/logo-lockup.png`, width: 384, height: 409, alt: siteConfig.name }],
   },
   robots: { index: true, follow: true },
 };

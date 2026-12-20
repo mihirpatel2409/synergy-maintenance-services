@@ -60,7 +60,12 @@ const nextConfig: NextConfig = {
         },
       }),
   images: {
-    unoptimized: pages,
+    ...(pages
+      ? {
+          loader: "custom" as const,
+          loaderFile: "./image-loader.js",
+        }
+      : {}),
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
