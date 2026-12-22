@@ -1,15 +1,14 @@
 import type { NextConfig } from "next";
 
 const pages = process.env.GITHUB_PAGES === "1";
-const basePath = pages ? "/synergy-maintenance-services" : "";
 
 const nextConfig: NextConfig = {
   // Smaller production image for Docker (copies .next/standalone).
   // GitHub Pages is a static host, so that build exports HTML instead.
+  // The custom domain serves from the site root, so this build has no folder prefix.
   output: pages ? "export" : "standalone",
   ...(pages
     ? {
-        basePath,
         trailingSlash: true,
         distDir: ".next-pages",
       }

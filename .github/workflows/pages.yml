@@ -27,7 +27,7 @@ jobs:
       - run: npm run build
         env:
           GITHUB_PAGES: "1"
-          NEXT_PUBLIC_BASE_PATH: /synergy-maintenance-services
+          NEXT_PUBLIC_BASE_PATH: ""
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .next-pages
